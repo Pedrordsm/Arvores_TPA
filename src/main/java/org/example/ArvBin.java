@@ -22,7 +22,35 @@ public class ArvBin<T> {
                     }else{
                         aux = aux.getFE();
                     }
+                } else{
+                    if(aux.getFD() == null){
+                        aux.setFD((novo));
+                        inserido = true;
+                    }else{
+                        aux = aux.getFD();
+                    }
                 }
             }
     }
+
+    public void remover(T valor){
+        No<T> aux = this.raiz;
+
+        boolean achado = false;
+        if(this.raiz == null)
+            System.out.println("Árvore vazia");
+        else{
+            while(!achado){
+                if(aux.getValor() == this.raiz.getValor()){
+                    // tem que verificar se tem filho
+                    this.raiz = null;
+                }
+                if(aux.getValor().equals(valor)){
+                    // verificar filhos
+                    aux = aux.getFE();
+                }
+            }
+                }
+            }
+
 }
